@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Komunitas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Toko Komunitas</h1>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Produk</a>
+      <a href="#">Tentang Kami</a>
+    </nav>
+  </header>
+
+  <section class="login">
+    <h2>Login Anggota</h2>
+    <input type="text" id="username" placeholder="Nama pengguna" />
+    <input type="password" id="password" placeholder="Kata sandi" />
+    <button onclick="login()">Masuk</button>
+    <p id="login-status"></p>
+  </section>
+
+  <main>
+    <section class="produk-container">
+      <!-- Produk awal -->
+      <div class="produk">
+        <img src="https://via.placeholder.com/150" alt="Produk 1" />
+        <h2>Kerajinan Tangan</h2>
+        <p>Rp50.000</p>
+        <button onclick="tambahKeKeranjang('Kerajinan Tangan')">Beli</button>
+      </div>
+    </section>
+
+    <section class="keranjang">
+      <h2>Keranjang Belanja</h2>
+      <ul id="daftar-keranjang"></ul>
+    </section>
+
+    <section class="checkout">
+      <h2>Checkout</h2>
+      <p>Total item: <span id="total-item">0</span></p>
+      <button onclick="checkout()">Lanjut Bayar</button>
+      <p id="checkout-info"></p>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Admin: Tambah Produk</h2>
+      <input type="text" id="nama-produk" placeholder="Nama Produk" />
+      <input type="text" id="harga-produk" placeholder="Harga (Rp)" />
+      <input type="text" id="gambar-produk" placeholder="URL Gambar" />
+      <button onclick="tambahProduk()">Tambah Produk</button>
+      <p id="admin-status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Komunitas Kertapati</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 1em;
+  text-align: center;
+}
+
+nav a {
+  margin: 0 1em;
+  color: white;
+  text-decoration: none;
+}
+
+.login, .keranjang, .checkout, .admin-panel {
+  padding: 2em;
+  text-align: center;
+}
+
+.login input, .admin-panel input {
+  margin: 0.5em;
+  padding: 0.5em;
+  width: 200px;
+}
+
+.produk-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2em;
+  padding: 2em;
+}
+
+.produk {
+  background: white;
+  padding: 1em;
+  border-radius: 8px;
+  text-align: center;
+  width: 200px;
+}
+
+.produk img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+footer {
+  text-align: center;
+  padding: 1em;
+  background: #bdc3c7;
+}
+
+let totalItem = 0;
+const daftarKeranjang = document.getElementById("daftar-keranjang");
+
+function login() {
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+  const status = document.getElementById("login-status");
+
+  if (user === "komunitas" && pass === "1234") {
+    status.textContent = "Login berhasil!";
+    status.style.color = "green";
+  } else {
+    status.textContent = "Login gagal. Coba lagi.";
+    status.style.color = "red";
+  }
+}
+
+function tambahKeKeranjang(namaProduk) {
+  const item = document.createElement("li");
+  item.textContent = namaProduk;
+  daftarKeranjang.appendChild(item);
+  totalItem++;
+  document.getElementById("total-item").textContent = totalItem;
+}
+
+function checkout() {
+  const info = document.getElementById("checkout-info");
+  if (totalItem > 0) {
+    info.textContent = "Silakan transfer ke rekening komunitas: 123-456-7890 (Bank Komunitas)";
+  } else {
+    info.textContent = "Keranjang kosong!";
+  }
+}
+
+function tambahProduk() {
+  const nama = document.getElementById("nama-produk").value;
+  const harga = document.getElementById("harga-produk").value;
+  const gambar = document.getElementById("gambar-produk").value;
+  const status = document.getElementById("admin-status");
+
+  if (nama && harga && gambar) {
+    const produkBaru = document.createElement("div");
+    produkBaru.className = "produk";
+    produkBaru.innerHTML = `
